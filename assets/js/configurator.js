@@ -9,6 +9,9 @@
                   choices[{value,label,priceDelta,image,soldOut}] - an `image`
                   on a choice swaps the main product photo when it is selected;
                   soldOut:true shows the choice but stops it being ordered,
+                  swatch:"#hex" (or "clear") on every choice turns a select
+                  into a row of colour squares - the real <select> stays in
+                  the form underneath, so pricing/validation/photos still work,
                   maxLengthFrom {option, map} - character limit that follows
                   another option's value, e.g. a verse whose length depends on
                   the size chosen. Overrides maxLength while that option is set.
@@ -58,11 +61,75 @@
         (opt.required ? ' required' : '') + '>';
     }
 
+    var swatches = isSwatch(opt);
+    if (swatches) control = control.replace('<select ', '<select class="visually-hidden" tabindex="-1" aria-hidden="true" ') + swatchesHtml(opt);
+
     return '<div class="field" data-field="' + opt.id + '">' +
-      '<label class="field__label" for="' + id + '">' + counter + LBL.escapeHtml(opt.label) + req + '</label>' +
+      '<label class="field__label" for="' + id + '">' + counter + LBL.escapeHtml(opt.label) +
+        (swatches ? '<span class="field__chosen" data-swatch-name="' + opt.id + '"></span>' : '') + req + '</label>' +
       control + help +
       '<p class="field__error" data-error-for="' + opt.id + '" hidden></p>' +
       '</div>';
+  }
+
+  function isSwatch(opt) {
+    return opt.type === 'select' && opt.required && (opt.choices || []).length &&
+      opt.choices.every(function (c) { return c.swatch; });
+  }
+
+  function swatchesHtml(opt) {
+    return '<div class="swatches" role="radiogroup" aria-label="' + LBL.escapeHtml(opt.label) + '" data-swatches-for="' + opt.id + '">' +
+      opt.choices.map(function (c) {
+        var clear = String(c.swatch).toLowerCase() === 'clear';
+        var name = c.label + (c.soldOut ? ' (sold out)' : '');
+        return '<button type="button" role="radio" aria-checked="false" class="swatch' + (clear ? ' swatch--clear' : '') + '"' +
+          (clear ? '' : ' style="--sw:' + LBL.escapeHtml(c.swatch) + '"') +
+          ' data-swatch="' + LBL.escapeHtml(c.value) + '" title="' + LBL.escapeHtml(name) + '" aria-label="' + LBL.escapeHtml(name) + '"' +
+          (c.soldOut ? ' disabled' : '') + '></button>';
+      }).join('') + '</div>';
+  }
+
+  // Mirror each hidden <select> onto its swatches and the "Colour: X" label.
+  function syncSwatches() {
+    if (!form) return;
+    var groups = form.querySelectorAll('[data-swatches-for]');
+    for (var i = 0; i < groups.length; i++) {
+      var optId = groups[i].getAttribute('data-swatches-for');
+      var sel = form.querySelector('select[data-option-id="' + optId + '"]');
+      if (!sel) continue;
+      var buttons = groups[i].querySelectorAll('[data-swatch]');
+      for (var k = 0; k < buttons.length; k++) {
+        var on = buttons[k].getAttribute('data-swatch') === sel.value;
+        buttons[k].setAttribute('aria-checked', on ? 'true' : 'false');
+        buttons[k].tabIndex = on ? 0 : -1;
+      }
+      var name = form.querySelector('[data-swatch-name="' + optId + '"]');
+      var chosen = sel.options[sel.selectedIndex];
+      if (name) name.textContent = chosen ? ': ' + chosen.textContent.replace(/ \u2014 sold out$/, '') : '';
+    }
+  }
+
+  function handleSwatchClick(event) {
+    var btn = event.target.closest && event.target.closest('[data-swatch]');
+    if (!btn || btn.disabled) return;
+    var optId = btn.parentNode.getAttribute('data-swatches-for');
+    var sel = form.querySelector('select[data-option-id="' + optId + '"]');
+    if (!sel) return;
+    sel.value = btn.getAttribute('data-swatch');
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    showError(optId, '');
+  }
+
+  // Arrow keys move between swatches, like any radio group.
+  function handleSwatchKeys(event) {
+    var btn = event.target.closest && event.target.closest('[data-swatch]');
+    if (!btn) return;
+    var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    var all = Array.prototype.filter.call(btn.parentNode.querySelectorAll('[data-swatch]'), function (b) { return !b.disabled; });
+    var next = all[(all.indexOf(btn) + step + all.length) % all.length];
+    if (next) { next.click(); next.focus(); }
   }
 
   function limitFor(opt) {
@@ -285,10 +352,17 @@
     errorSummary = host.querySelector('[data-error-summary]');
 
     form.addEventListener('input', function () { refreshCounters(); refreshPrice(); });
-    form.addEventListener('change', function () { refreshPrice(); refreshImage(); });
+    form.addEventListener('change', function () { refreshPrice(); refreshImage(); syncSwatches(); });
+    form.addEventListener('click', handleSwatchClick);
+    form.addEventListener('keydown', handleSwatchKeys);
+    // 'reset' fires before the values change, so sync on the next tick.
+    form.addEventListener('reset', function () {
+      setTimeout(function () { skipSoldOut(); syncSwatches(); refreshImage(); }, 0);
+    });
     form.addEventListener('submit', handleSubmit);
 
     skipSoldOut();
+    syncSwatches();
     refreshCounters();
     refreshPrice();
     refreshImage();

@@ -38,6 +38,11 @@ window.LBL_PRODUCTS = {
       "id": "clickers",
       "name": "Clickers",
       "description": "Pocket-sized fidget clickers for restless fingers, and for stockings at Christmas."
+    },
+    {
+      "id": "ornaments",
+      "name": "Ornaments",
+      "description": "Personalised hanging ornaments for the tree, a gift or the car mirror."
     }
   ],
   "products": [
@@ -245,17 +250,20 @@ window.LBL_PRODUCTS = {
             {
               "value": "clear",
               "label": "Clear",
-              "soldOut": true
+              "soldOut": true,
+              "swatch": "clear"
             },
             {
               "value": "red",
               "label": "Red",
-              "soldOut": true
+              "soldOut": true,
+              "swatch": "#c8302c"
             },
             {
               "value": "black",
               "label": "Black",
-              "soldOut": true
+              "soldOut": true,
+              "swatch": "#26231f"
             }
           ]
         },
@@ -340,15 +348,18 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "white",
-              "label": "White"
+              "label": "White",
+              "swatch": "#f4f1ea"
             },
             {
               "value": "red",
-              "label": "Red"
+              "label": "Red",
+              "swatch": "#c8302c"
             },
             {
               "value": "blue",
-              "label": "Blue"
+              "label": "Blue",
+              "swatch": "#2f5fa8"
             }
           ]
         }
@@ -382,19 +393,23 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "cream",
-              "label": "Cream"
+              "label": "Cream",
+              "swatch": "#efe4cc"
             },
             {
               "value": "gold",
-              "label": "Gold"
+              "label": "Gold",
+              "swatch": "#c9a24a"
             },
             {
               "value": "navy",
-              "label": "Navy"
+              "label": "Navy",
+              "swatch": "#1f2f55"
             },
             {
               "value": "burgundy",
-              "label": "Burgundy"
+              "label": "Burgundy",
+              "swatch": "#6e1f2c"
             }
           ]
         }
@@ -446,15 +461,18 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "black",
-              "label": "Black plate"
+              "label": "Black plate",
+              "swatch": "#26231f"
             },
             {
               "value": "red",
-              "label": "Red plate"
+              "label": "Red plate",
+              "swatch": "#c8302c"
             },
             {
               "value": "white",
-              "label": "White plate"
+              "label": "White plate",
+              "swatch": "#f4f1ea"
             }
           ]
         }
@@ -489,15 +507,18 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "red",
-              "label": "Red"
+              "label": "Red",
+              "swatch": "#c8302c"
             },
             {
               "value": "blue",
-              "label": "Blue"
+              "label": "Blue",
+              "swatch": "#2f5fa8"
             },
             {
               "value": "black",
-              "label": "Black"
+              "label": "Black",
+              "swatch": "#26231f"
             }
           ]
         }
@@ -524,15 +545,18 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "white",
-              "label": "White"
+              "label": "White",
+              "swatch": "#f4f1ea"
             },
             {
               "value": "red",
-              "label": "Red"
+              "label": "Red",
+              "swatch": "#c8302c"
             },
             {
               "value": "blue",
-              "label": "Blue"
+              "label": "Blue",
+              "swatch": "#2f5fa8"
             }
           ]
         }
@@ -564,15 +588,18 @@ window.LBL_PRODUCTS = {
           "choices": [
             {
               "value": "black",
-              "label": "Black"
+              "label": "Black",
+              "swatch": "#26231f"
             },
             {
               "value": "white",
-              "label": "White"
+              "label": "White",
+              "swatch": "#f4f1ea"
             },
             {
               "value": "light-blue",
-              "label": "Light Blue"
+              "label": "Light Blue",
+              "swatch": "#9ccbe8"
             }
           ]
         }
@@ -651,6 +678,67 @@ window.LBL_PRODUCTS = {
         }
       ],
       "new": true
+    },
+    {
+      "id": "name-ornament",
+      "slug": "name-ornament",
+      "name": "Name Ornament",
+      "category": "ornaments",
+      "price": 8,
+      "leadTime": "3-5 working days",
+      "new": true,
+      "shortDescription": "A hanging Christmas ornament cut around a name, up to 10 characters.",
+      "description": [
+        "A hanging ornament with a name written across it in flowing script, framed by festive cut-out details like trees, stars and holly.",
+        "Hang one on the tree for each person in the family, tie it to a present as a gift tag that stays, or make one for the pet."
+      ],
+      "images": [
+        "assets/images/products/name-ornament.jpg"
+      ],
+      "options": [
+        {
+          "id": "nameText",
+          "type": "text",
+          "label": "Name",
+          "required": true,
+          "maxLength": 10,
+          "placeholder": "e.g. Estelle",
+          "help": "Up to 10 characters, printed exactly as you type it."
+        },
+        {
+          "id": "colour",
+          "type": "select",
+          "label": "Colour",
+          "required": true,
+          "choices": [
+            {
+              "value": "chocolate-brown",
+              "label": "Chocolate Brown",
+              "swatch": "#ae6d47"
+            },
+            {
+              "value": "caramel",
+              "label": "Caramel",
+              "swatch": "#c18350"
+            },
+            {
+              "value": "cream-white",
+              "label": "Cream White",
+              "swatch": "#ebe8e3"
+            },
+            {
+              "value": "red",
+              "label": "Red",
+              "swatch": "#dc0b28"
+            },
+            {
+              "value": "olive-green",
+              "label": "Olive Green",
+              "swatch": "#6c662a"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
