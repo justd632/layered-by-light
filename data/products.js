@@ -542,7 +542,7 @@ window.LBL_PRODUCTS = {
       "slug": "ichthys-flexi-fish",
       "name": "ΙΧΘΥΣ Flexi Fish",
       "category": "keychains",
-      "price": 6.9,
+      "price": 5,
       "leadTime": "3-5 working days",
       "shortDescription": "Jesus Christ, God's Son, Saviour, in five jointed letters that swim in your hand.",
       "description": [
@@ -644,7 +644,7 @@ window.LBL_PRODUCTS = {
       "slug": "chicken-clicker",
       "name": "Chicken Clicker",
       "category": "clickers",
-      "price": 5,
+      "price": 6,
       "leadTime": "3-5 working days",
       "shortDescription": "A round little chick in a Christmas hat that clicks. Santa, elf or reindeer.",
       "description": [
