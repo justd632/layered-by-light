@@ -31,6 +31,11 @@
       "id": "keychains",
       "name": "Keychains",
       "description": "Everyday carry pieces, personalised with a name or a plate."
+    },
+    {
+      "id": "clickers",
+      "name": "Clickers",
+      "description": "Pocket-sized fidget clickers for restless fingers, and for stockings at Christmas."
     }
   ],
   "products": [
@@ -525,6 +530,147 @@
             {
               "value": "blue",
               "label": "Blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flexi-fish",
+      "slug": "ichthys-flexi-fish",
+      "name": "ΙΧΘΥΣ Flexi Fish",
+      "category": "keychains",
+      "price": 6.9,
+      "leadTime": "3-5 working days",
+      "shortDescription": "Jesus Christ, God's Son, Saviour, in five jointed letters that swim in your hand.",
+      "description": [
+        "Long before the cross was common, Christians drew a simple fish. Its Greek name, ΙΧΘΥΣ (ichthys), spells out a whole confession of faith: Jesus Christ, God's Son, Saviour.",
+        "Our flexi fish is built from those letters. The I forms the gill behind a little face, and X, Θ, Y and Σ make up the body, each its own jointed piece, so the fish swims from side to side in your hand. It's printed in one go here in Singapore, with no glue and no assembly."
+      ],
+      "specs": "About 11 cm · keychain · 3D-printed PLA",
+      "images": [
+        "assets/images/products/flexi-fish.jpg"
+      ],
+      "options": [
+        {
+          "id": "colour",
+          "type": "select",
+          "label": "Colour",
+          "required": true,
+          "help": "Pictured in white.",
+          "choices": [
+            {
+              "value": "black",
+              "label": "Black"
+            },
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "light-blue",
+              "label": "Light Blue"
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "heading": "Five letters, one confession",
+          "rows": [
+            [
+              "Ι",
+              "Ἰησοῦς",
+              "Jesus"
+            ],
+            [
+              "Χ",
+              "Χριστός",
+              "Christ"
+            ],
+            [
+              "Θ",
+              "Θεοῦ",
+              "God's"
+            ],
+            [
+              "Υ",
+              "Υἱός",
+              "Son"
+            ],
+            [
+              "Σ",
+              "Σωτήρ",
+              "Saviour"
+            ]
+          ],
+          "note": "The first letters of the five Greek words spell ichthys, Greek for \"fish\"."
+        },
+        {
+          "heading": "Where it comes from",
+          "paragraphs": [
+            "By the late second century, Christians were painting and carving the fish in Rome's catacombs, and Clement of Alexandria named it a fitting image for a believer's signet ring.",
+            "Tradition says that under persecution one believer would trace an arc in the dust and another would finish the fish. It's a lovely story, though historians can't prove it."
+          ]
+        },
+        {
+          "heading": "Fish in the Gospels",
+          "wide": true,
+          "list": [
+            {
+              "title": "Fishers of people",
+              "text": "Mark 1:16–18"
+            },
+            {
+              "title": "Five loaves, two fish",
+              "text": "Mark 6:38–44"
+            },
+            {
+              "title": "Breakfast by the sea",
+              "text": "John 21:9–13"
+            }
+          ],
+          "quote": {
+            "text": "Follow me, and I will make you become fishers of men.",
+            "cite": "Mark 1:17 (ESV)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chicken-clicker",
+      "slug": "chicken-clicker",
+      "name": "Chicken Clicker",
+      "category": "clickers",
+      "price": 5,
+      "leadTime": "3-5 working days",
+      "shortDescription": "A round little chick in a Christmas hat that clicks. Santa, elf or reindeer.",
+      "description": [
+        "A pocket-sized fidget clicker shaped like a round yellow chick, dressed up for Christmas. It sits nicely in the hand and clicks away for restless fingers.",
+        "Choose the Santa hat, the elf hat with its pompom, or the reindeer antlers. Small enough for a stocking or a Secret Santa exchange."
+      ],
+      "images": [
+        "assets/images/products/chicken-clicker.jpg"
+      ],
+      "options": [
+        {
+          "id": "design",
+          "type": "select",
+          "label": "Hat",
+          "required": true,
+          "help": "Pictured left to right: Santa Hat, Elf Hat, Reindeer Antlers.",
+          "choices": [
+            {
+              "value": "santa-hat",
+              "label": "Santa Hat"
+            },
+            {
+              "value": "elf-hat",
+              "label": "Elf Hat"
+            },
+            {
+              "value": "reindeer-antlers",
+              "label": "Reindeer Antlers"
             }
           ]
         }

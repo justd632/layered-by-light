@@ -106,11 +106,61 @@ fs.readdirSync(productsDir)
     console.log('  removed  products/' + f + '  (no longer in products.json)');
   });
 
+// Description may be one string or a list of paragraphs.
+function descriptionHtml(product) {
+  const d = product.description || product.shortDescription || '';
+  const paras = Array.isArray(d) ? d : [d];
+  return paras.map(t => '<p class="muted">' + escapeHtml(t) + '</p>').join('\n          ');
+}
+
+function isPersonalised(product) {
+  return (product.options || []).some(o => o.type === 'text' || o.type === 'textarea' || o.type === 'file');
+}
+
+// Optional "details": extra sections shown under the order form, e.g. the
+// story behind a design. Each section has a heading plus any of:
+//   paragraphs: ["...", "..."]
+//   rows:       [["Ι", "Ἰησοῦς", "Jesus"], ...]   (a small table)
+//   list:       [{ "title": "...", "text": "..." }, ...]
+//   quote:      { "text": "...", "cite": "..." }
+//   note:       "small print under the section"
+function detailsHtml(product) {
+  const sections = product.details || [];
+  if (!sections.length) return '';
+  const cards = sections.map(sec => {
+    let body = '';
+    (sec.paragraphs || []).forEach(t => { body += '<p class="muted">' + escapeHtml(t) + '</p>'; });
+    if (sec.rows && sec.rows.length) {
+      body += '<table class="detail-table"><tbody>' + sec.rows.map(r =>
+        '<tr>' + r.map((c, i) => '<td' + (i === 0 ? ' class="detail-table__key"' : '') + '>' + escapeHtml(c) + '</td>').join('') + '</tr>'
+      ).join('') + '</tbody></table>';
+    }
+    if (sec.list && sec.list.length) {
+      body += '<ul class="detail-list">' + sec.list.map(item =>
+        '<li><strong>' + escapeHtml(item.title) + '</strong>' + (item.text ? '<span class="muted small">' + escapeHtml(item.text) + '</span>' : '') + '</li>'
+      ).join('') + '</ul>';
+    }
+    if (sec.quote) {
+      body += '<blockquote class="detail-quote">“' + escapeHtml(sec.quote.text) + '”' +
+        (sec.quote.cite ? ' <cite>' + escapeHtml(sec.quote.cite) + '</cite>' : '') + '</blockquote>';
+    }
+    if (sec.note) body += '<p class="small muted">' + escapeHtml(sec.note) + '</p>';
+    return '<div class="panel stack' + (sec.wide ? ' detail--wide' : '') + '"><h3>' + escapeHtml(sec.heading) + '</h3>' + body + '</div>';
+  }).join('\n        ');
+  return '<div class="details-grid mt-6">\n        ' + cards + '\n      </div>';
+}
+
 (data.products || []).forEach(product => {
   const values = {
     NAME: escapeHtml(product.name),
     SHORT_DESCRIPTION: escapeHtml(product.shortDescription || ''),
-    DESCRIPTION: escapeHtml(product.description || product.shortDescription || ''),
+    DESCRIPTION: descriptionHtml(product),
+    SPECS: product.specs ? '<p class="small muted">' + escapeHtml(product.specs) + '</p>' : '',
+    DETAILS: detailsHtml(product),
+    OPTIONS_HEADING: isPersonalised(product) ? 'Personalise it' : 'Choose your options',
+    BEFORE_ORDER: isPersonalised(product)
+      ? 'Your piece is printed exactly as you type it here, so please check spelling carefully. We will send you a proof to approve before anything is made.'
+      : 'Each piece is printed for you once your order comes in. Colours can vary slightly between batches of filament.',
     PRICE: '$' + Number(product.price).toFixed(2),
     LEAD_TIME: escapeHtml(product.leadTime || ''),
     PRODUCT_ID: escapeHtml(product.id),
