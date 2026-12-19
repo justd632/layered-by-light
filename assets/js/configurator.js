@@ -258,6 +258,14 @@
       return;
     }
 
+    if (product.soldOut) {
+      host.innerHTML = '<div class="note note--warn"><strong>Sold out for now.</strong> ' +
+        'This piece can\u2019t be ordered at the moment. Email us at ' +
+        '<a href="mailto:' + LBL.escapeHtml((LBL.data.shop && LBL.data.shop.email) || 'layeredbylightsg@gmail.com') + '">' +
+        LBL.escapeHtml((LBL.data.shop && LBL.data.shop.email) || 'layeredbylightsg@gmail.com') + '</a> and we\u2019ll let you know when it\u2019s back.</div>';
+      return;
+    }
+
     host.innerHTML =
       '<form data-config-form novalidate>' +
         (product.options || []).map(fieldHtml).join('') +

@@ -261,3 +261,15 @@ textarea { min-height: 6rem; resize: vertical; }
 .detail-list li { display: flex; flex-direction: column; }
 .detail-quote { font-style: italic; border-left: 3px solid var(--c-line); padding-left: var(--sp-4); }
 .detail-quote cite { font-style: normal; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+
+/* Card tags: New / Sold out */
+.card__media { position: relative; }
+.card__tag {
+  position: absolute; top: var(--sp-3); left: var(--sp-3); z-index: 1;
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: var(--sp-1) var(--sp-3); border-radius: 999px;
+  background: var(--c-accent); color: #fff;
+}
+.card__tag--soldout { background: var(--c-ink); }
+.card--soldout .card__media img { filter: grayscale(0.6); opacity: 0.75; }
+.badge--soldout { background: #fbeceb; color: var(--c-error); }

@@ -88,17 +88,23 @@
   function cardHtml(product, pathPrefix) {
     var prefix = pathPrefix || '';
     var img = product.images && product.images[0] ? prefix + product.images[0] : '';
+    var personalised = (product.options || []).some(function (o) {
+      return o.type === 'text' || o.type === 'textarea' || o.type === 'file';
+    });
+    var tag = product.soldOut ? '<span class="card__tag card__tag--soldout">Sold out</span>'
+            : product['new'] ? '<span class="card__tag">New</span>' : '';
+    var cta = product.soldOut ? 'See details' : personalised ? 'Personalise this' : 'Choose options';
     return '' +
-      '<article class="card">' +
-        '<a class="card__media" href="' + prefix + productUrl(product) + '">' +
+      '<article class="card' + (product.soldOut ? ' card--soldout' : '') + '">' +
+        '<a class="card__media" href="' + prefix + productUrl(product) + '">' + tag +
           (img ? '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(product.name) + '" loading="lazy">' : '') +
         '</a>' +
         '<div class="card__body">' +
           '<h3 class="card__title"><a href="' + prefix + productUrl(product) + '">' + escapeHtml(product.name) + '</a></h3>' +
           '<p class="muted small">' + escapeHtml(product.shortDescription || '') + '</p>' +
-          '<p class="card__price">From ' + money(product.price) + '</p>' +
-          '<p class="small muted">Made in ' + escapeHtml(product.leadTime || '') + '</p>' +
-          '<div class="card__foot"><a class="btn btn--primary btn--block" href="' + prefix + productUrl(product) + '">Personalise this</a></div>' +
+          '<p class="card__price">' + (product.soldOut ? 'Sold out' : 'From ' + money(product.price)) + '</p>' +
+          (product.soldOut ? '' : '<p class="small muted">Made in ' + escapeHtml(product.leadTime || '') + '</p>') +
+          '<div class="card__foot"><a class="btn ' + (product.soldOut ? 'btn--ghost' : 'btn--primary') + ' btn--block" href="' + prefix + productUrl(product) + '">' + cta + '</a></div>' +
         '</div>' +
       '</article>';
   }
@@ -106,8 +112,19 @@
   function renderFeatured() {
     var grid = document.querySelector('[data-featured-grid]');
     if (!grid) return;
-    var featured = data.products.filter(function (p) { return p.featured; });
-    if (!featured.length) featured = data.products.slice(0, 3);
+    // New products get their own section on the home page (data-new-grid),
+    // so they are left out of "Featured" to avoid showing them twice.
+    var newGrid = document.querySelector('[data-new-grid]');
+    var fresh = data.products.filter(function (p) { return p['new'] && !p.soldOut; });
+    if (newGrid) {
+      var section = newGrid.closest('section');
+      if (section) section.hidden = !fresh.length;
+      newGrid.innerHTML = fresh.map(function (p) { return cardHtml(p); }).join('');
+    }
+    var featured = data.products.filter(function (p) {
+      return p.featured && !p.soldOut && !(newGrid && p['new']);
+    });
+    if (!featured.length) featured = data.products.filter(function (p) { return !p.soldOut; }).slice(0, 3);
     grid.innerHTML = featured.length
       ? featured.map(function (p) { return cardHtml(p); }).join('')
       : '<p class="muted">No products yet.</p>';

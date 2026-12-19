@@ -206,7 +206,6 @@ window.LBL_PRODUCTS = {
       "category": "keychains",
       "price": 6.9,
       "leadTime": "3-5 working days",
-      "featured": true,
       "shortDescription": "A slim acrylic keychain carrying a verse, in three sizes.",
       "description": "A small acrylic keychain printed with a verse of your choosing. The larger sizes give the words more room, so a longer passage needs a bigger piece.",
       "images": [
@@ -241,11 +240,12 @@ window.LBL_PRODUCTS = {
           "type": "select",
           "label": "Colour",
           "required": true,
-          "help": "Red and black are out of stock at the moment.",
+          "help": "All colours are sold out at the moment.",
           "choices": [
             {
               "value": "clear",
-              "label": "Clear"
+              "label": "Clear",
+              "soldOut": true
             },
             {
               "value": "red",
@@ -290,7 +290,8 @@ window.LBL_PRODUCTS = {
           "required": false,
           "help": "Hand-written on a card and included in the parcel."
         }
-      ]
+      ],
+      "soldOut": true
     },
     {
       "id": "bookmark-breadclip-verse",
@@ -637,7 +638,8 @@ window.LBL_PRODUCTS = {
             "cite": "Mark 1:17 (ESV)"
           }
         }
-      ]
+      ],
+      "new": true
     },
     {
       "id": "chicken-clicker",
@@ -676,7 +678,8 @@ window.LBL_PRODUCTS = {
             }
           ]
         }
-      ]
+      ],
+      "new": true
     }
   ]
 };

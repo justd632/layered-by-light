@@ -163,6 +163,8 @@ function detailsHtml(product) {
       : 'Each piece is printed for you once your order comes in. Colours can vary slightly between batches of filament.',
     PRICE: '$' + Number(product.price).toFixed(2),
     LEAD_TIME: escapeHtml(product.leadTime || ''),
+    BADGES: product.soldOut ? '<p class="badge badge--soldout">Sold out</p>'
+      : (product['new'] ? '<p class="badge">New</p> ' : '') + '<p class="badge">Made in ' + escapeHtml(product.leadTime || '') + '</p>',
     PRODUCT_ID: escapeHtml(product.id),
     CATEGORY_NAME: escapeHtml(categoryName(product.category)),
     IMAGE: escapeHtml((product.images && product.images[0]) || 'assets/images/products/placeholder-lightbox.svg')
