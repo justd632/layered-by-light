@@ -65,7 +65,7 @@ var DRIVE_FOLDER = 'Layered by Light payments';   // payment screenshots and cus
 // Bump this whenever the script changes. Open the /exec URL in a browser and
 // this is what it reports, so you can always tell which version is actually
 // deployed - saving is not the same as deploying.
-var SCRIPT_VERSION = '2026-09-13 clickable image links';
+var SCRIPT_VERSION = '2026-12-20 safe for simultaneous orders';
 
 // ---------------------------------------------------------------------------
 
@@ -90,21 +90,52 @@ function doPost(e) {
       };
     });
 
-    var attachments = [proofBlob].concat(photoParts.map(function (x) { return x.blob; }))
-      .filter(function (b) { return b; });
+    var attachments = fitAttachments_([proofBlob].concat(photoParts.map(function (x) { return x.blob; })));
+    // A photo too big to email and not in Drive either: say so in the sheet.
+    photoParts.forEach(function (part, i) {
+      if (attachments.dropped.indexOf(part.blob) > -1 && photos[i].url === ATTACHED) {
+        photos[i].url = 'TOO LARGE TO EMAIL - ask the customer to resend';
+      }
+    });
 
-    appendOrderRow_(order, proofUrl || (proofBlob ? ATTACHED : 'NOT ATTACHED'),
-                    photos.map(function (p) { return p.url; }));
-    writeItemRows_(order, photos);
-    emailOwner_(order, proofUrl || (proofBlob ? ATTACHED : 'NOT ATTACHED'), photos, attachments);
-    emailCustomer_(order);
+    // Two orders arriving at the same moment must not both create the same
+    // product tab or header row, or write into each other's rows. The lock
+    // makes them take turns for the sheet part only (a second or two).
+    var lock = LockService.getScriptLock();
+    lock.waitLock(60000);
+    try {
+      appendOrderRow_(order, proofUrl || (proofBlob ? ATTACHED : 'NOT ATTACHED'),
+                      photos.map(function (p) { return p.url; }));
+      writeItemRows_(order, photos);
+      SpreadsheetApp.flush();
+    } finally {
+      lock.releaseLock();
+    }
+
+    // The order is safely recorded from here on. An email problem (Gmail's
+    // daily limit, an oversized attachment) must not make the customer think
+    // the order failed and send it again.
+    var mailProblem = '';
+    try {
+      emailOwner_(order, proofUrl || (proofBlob ? ATTACHED : 'NOT ATTACHED'), photos, attachments.blobs);
+    } catch (err) {
+      mailProblem = 'owner email: ' + err;
+      try {
+        MailApp.sendEmail(recipients_(), '[' + SHOP_NAME + '] PAID order ' + order.reference + ' (see sheet)',
+          'Order ' + order.reference + ' is in the sheet, but the full email could not be sent: ' + err);
+      } catch (ignored) {}
+    }
+    try { emailCustomer_(order); } catch (err) { mailProblem += ' customer email: ' + err; }
+    if (mailProblem) Logger.log(order.reference + ' ' + mailProblem);
+
     return jsonOut_({ ok: true, reference: order.reference });
   } catch (err) {
     // Still try to tell the owner something arrived and broke.
     try {
       MailApp.sendEmail(recipients_(), '[' + SHOP_NAME + '] Order failed to record',
         'An order came in but could not be processed.\n\nError: ' + err +
-        '\n\nRaw data:\n' + (e && e.postData ? e.postData.contents : '(none)'));
+        '\n\nRaw data (images removed):\n' +
+        (e && e.postData ? e.postData.contents.replace(/"data":"[^"]*"/g, '"data":"(image removed)"').slice(0, 50000) : '(none)'));
     } catch (ignored) {}
     return jsonOut_({ ok: false, error: String(err) });
   }
@@ -287,6 +318,19 @@ function fileInDrive_(blob) {
 }
 
 var ATTACHED = 'Attached to your order email';
+
+// Gmail refuses emails over 25MB of attachments. Keep the payment screenshot
+// first, then add photos while they fit; anything left out is still in Drive.
+var ATTACH_LIMIT = 20 * 1024 * 1024;
+function fitAttachments_(blobs) {
+  var kept = [], dropped = [], used = 0;
+  blobs.forEach(function (b) {
+    if (!b) return;
+    var size = b.getBytes().length;
+    if (used + size <= ATTACH_LIMIT) { kept.push(b); used += size; } else { dropped.push(b); }
+  });
+  return { blobs: kept, dropped: dropped };
+}
 
 // A clickable cell, rather than a long raw URL filling the column.
 function linkCell_(url, label) {

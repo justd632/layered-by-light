@@ -433,8 +433,16 @@
         return fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(order), redirect: 'follow' })
           .then(function (res) {
             if (!res.ok) throw new Error('server responded ' + res.status);
-            LBL.basket.clear();
-            showSent(order, text);
+            // Apps Script answers 200 even when it fails, so read its verdict.
+            return res.text().then(function (body) {
+              var reply = null;
+              try { reply = JSON.parse(body); } catch (e) { /* not JSON */ }
+              if (!reply || reply.ok !== true) {
+                throw new Error('order not recorded: ' + (reply && reply.error ? reply.error : body.slice(0, 200)));
+              }
+              LBL.basket.clear();
+              showSent(order, text);
+            });
           })
           .catch(function (err) {
             showFallback(order, text, 'connection problem');
