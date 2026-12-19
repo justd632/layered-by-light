@@ -145,9 +145,11 @@ function detailsHtml(product) {
         (sec.quote.cite ? ' <cite>' + escapeHtml(sec.quote.cite) + '</cite>' : '') + '</blockquote>';
     }
     if (sec.note) body += '<p class="small muted">' + escapeHtml(sec.note) + '</p>';
-    return '<div class="panel stack' + (sec.wide ? ' detail--wide' : '') + '"><h3>' + escapeHtml(sec.heading) + '</h3>' + body + '</div>';
+    return '<div class="panel stack"><h3>' + escapeHtml(sec.heading) + '</h3>' + body + '</div>';
   }).join('\n        ');
-  return '<div class="details-grid mt-6">\n        ' + cards + '\n      </div>';
+  // Sits in the product grid: under the photo on desktop, after the order
+  // form on phones.
+  return '<div class="stack product-details">\n        ' + cards + '\n      </div>';
 }
 
 (data.products || []).forEach(product => {

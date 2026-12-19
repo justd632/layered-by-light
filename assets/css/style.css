@@ -251,8 +251,14 @@ textarea { min-height: 6rem; resize: vertical; }
 .empty-state { text-align: center; padding: var(--sp-8) var(--sp-4); color: var(--c-ink-soft); }
 
 /* Product story sections (optional "details" in products.json) */
-.details-grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
-@media (min-width: 760px) { .details-grid { grid-template-columns: 1fr 1fr; } .detail--wide { grid-column: 1 / -1; } }
+/* Desktop: the story panels sit in the left column under the photo, and the
+   order column spans both rows. The 1fr second row soaks up the order
+   column's extra height, so no gap opens under "Before you order". */
+@media (min-width: 860px) {
+  .split--product { grid-template-rows: auto 1fr; row-gap: var(--sp-5); }
+  .split--product > .stack:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+  .split--product > .product-details { grid-column: 1; grid-row: 2; }
+}
 .detail-table { width: 100%; border-collapse: collapse; }
 .detail-table td { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; border-bottom: 1px solid var(--c-line); vertical-align: baseline; }
 .detail-table tr:last-child td { border-bottom: 0; }
