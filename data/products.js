@@ -310,7 +310,7 @@ window.LBL_PRODUCTS = {
       "leadTime": "3-5 working days",
       "featured": true,
       "shortDescription": "The breadclip bookmark, carrying a verse of your choosing.",
-      "description": "Shaped like the humble bread tag so it clips onto the page rather than sitting loose in it - and printed with the verse you want to keep coming back to.",
+      "description": "Shaped like the humble bread tag and printed with the verse you want to keep coming back to - a small reminder that marks your place in the Word.",
       "images": [
         "assets/images/products/breadclip-bookmark-with-verse.jpg",
         "assets/images/products/breadclip-bookmark-with-verse-2.jpg"
@@ -338,7 +338,7 @@ window.LBL_PRODUCTS = {
           "label": "Name (optional)",
           "maxLength": 14,
           "required": false,
-          "help": "Space is tight on a clip - short words work best."
+          "help": "Space is tight - short words work best."
         },
         {
           "id": "colour",
@@ -717,24 +717,19 @@ window.LBL_PRODUCTS = {
               "swatch": "#ae6d47"
             },
             {
-              "value": "caramel",
-              "label": "Caramel",
-              "swatch": "#c18350"
-            },
-            {
-              "value": "cream-white",
-              "label": "Cream White",
-              "swatch": "#ebe8e3"
-            },
-            {
               "value": "red",
               "label": "Red",
               "swatch": "#dc0b28"
             },
             {
-              "value": "olive-green",
-              "label": "Olive Green",
+              "value": "green",
+              "label": "Green",
               "swatch": "#6c662a"
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "swatch": "#ebe8e3"
             }
           ]
         }
