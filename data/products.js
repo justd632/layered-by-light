@@ -245,12 +245,11 @@ window.LBL_PRODUCTS = {
           "type": "select",
           "label": "Colour",
           "required": true,
-          "help": "All colours are sold out at the moment.",
+          "help": "Red and black are out of stock at the moment.",
           "choices": [
             {
               "value": "clear",
               "label": "Clear",
-              "soldOut": true,
               "swatch": "clear"
             },
             {
@@ -299,7 +298,7 @@ window.LBL_PRODUCTS = {
           "help": "Hand-written on a card and included in the parcel."
         }
       ],
-      "soldOut": true
+      "featured": true
     },
     {
       "id": "bookmark-breadclip-verse",
